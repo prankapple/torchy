@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torchy — PyTorch with blocks</title>
+  <meta name="claude:search" content="Torchy is a block-coding playground for PyTorch: drag and snap Scratch-style blocks to build tensors, neural network layers, models and training loops while the matching Python appears live. It has built-in lessons and exports a .py file, a Jupyter notebook or a project file. Black-and-white design with coloured code highlighting.">
+  <meta name="description" content="Build PyTorch programs by snapping blocks together. See the Python live, learn with built-in lessons, and export a .py file or notebook.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/torchy.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1.8 3.4 6 6.2 6 11a6 6 0 0 1-12 0c0-2.3 1-4 2.4-5.3-.1 1.7.4 3.3 1.8 4.1C14 9.2 14.6 5.4 16 2Z" fill="currentColor"/><path d="M11.5 20h9l-2 10h-5z" fill="currentColor"/></svg>
+      <span class="name">Torchy</span>
+    </div>
+    <label class="project">
+      <span class="sr">Project name</span>
+      <input id="projectName" type="text" value="My Torchy project" spellcheck="false" maxlength="60" aria-label="Project name">
+    </label>
+    <nav class="actions">
+      <button class="btn" id="btnNew" title="Start an empty project">New</button>
+      <button class="btn" id="btnOpen" title="Open a .torchy project file">Open</button>
+      <input type="file" id="fileOpen" accept=".torchy,.json,application/json" hidden>
+      <div class="menu-wrap">
+        <button class="btn primary" id="btnExport" aria-haspopup="true" aria-expanded="false">Export <span class="caret">▾</span></button>
+        <div class="menu" id="exportMenu" role="menu" hidden>
+          <button role="menuitem" data-export="py"><b>Python file</b><small>.py — run it with Python</small></button>
+          <button role="menuitem" data-export="ipynb"><b>Jupyter notebook</b><small>.ipynb — open in Jupyter or Colab</small></button>
+          <button role="menuitem" data-export="torchy"><b>Torchy project</b><small>.torchy — reopen and keep editing</small></button>
+        </div>
+      </div>
+      <button class="btn icon" id="btnTheme" title="Switch light / dark" aria-label="Switch light or dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3Z" fill="currentColor"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="main" id="main">
+    <section class="canvas-wrap" aria-label="Block workspace">
+      <div id="blockly"></div>
+      <div class="canvas-hint" id="canvasHint" hidden>
+        <p>Drag blocks from the categories on the left.</p>
+        <button class="btn" id="hintLesson">Show me how</button>
+      </div>
+    </section>
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize"></div>
+    <aside class="side" id="side">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="code" aria-selected="true">Python</button>
+        <button role="tab" class="tab" data-tab="learn" aria-selected="false">Learn</button>
+        <span class="tab-spacer"></span>
+        <span class="stat" id="stat"></span>
+      </div>
+      <div class="panel" id="panel-code" role="tabpanel">
+        <div class="code-tools">
+          <span class="file" id="fileName">my_torchy_project.py</span>
+          <button class="btn small" id="btnCopy">Copy code</button>
+        </div>
+        <div class="code" id="codeBox"><div class="gutter" id="gutter" aria-hidden="true"></div><pre><code id="code" class="language-python"></code></pre></div>
+      </div>
+      <div class="panel" id="panel-learn" role="tabpanel" hidden>
+        <div id="lessonList"></div>
+        <article id="lesson" hidden></article>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-back" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Cancel</button>
+        <button class="btn primary" id="modalOk">OK</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/blockly/blockly_compressed.js"></script>
+  <script src="vendor/blockly/blocks_compressed.js"></script>
+  <script src="vendor/blockly/python_compressed.js"></script>
+  <script src="vendor/blockly/en.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/toolbox.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
